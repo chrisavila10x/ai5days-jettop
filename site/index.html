@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Transformation in LATAM — Podcast Portal (Google ADK Swarm)</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #0e1c30;
+      --surface-2: #142742;
+      --border: rgba(148, 184, 232, 0.18);
+      --text: #eef4ff;
+      --muted: #9eb3d1;
+      --accent: #38bdf8;
+      --teal: #00bfa5;
+      --amber: #f9ab00;
+      --success: #22c55e;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #122b4d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(0, 191, 165, 0.12);
+      border: 1px solid rgba(0, 191, 165, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 55%, #5eead4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 780px;
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-width: 170px;
+    }
+    .stat strong { display: block; font-size: 1.25rem; color: #fff; }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .episodes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 56px;
+    }
+    .episode-card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0b1627 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+    @media (max-width: 860px) {
+      .episode-card { grid-template-columns: 1fr; }
+    }
+    .cover-col {
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cover-col img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .palette {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .graphic-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: rgba(15, 29, 51, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .graphic-desc strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .content-col {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #cfe0f7;
+      border: 1px solid var(--border);
+    }
+    .badge.ok {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .badge.amber {
+      background: rgba(249, 171, 0, 0.14);
+      color: #fcd34d;
+      border-color: rgba(249, 171, 0, 0.35);
+    }
+    .ep-title { font-size: 1.38rem; font-weight: 750; color: #fff; line-height: 1.3; }
+    .ep-sub { color: var(--accent); font-size: 0.95rem; }
+    .ep-summary { color: #d6e2f5; font-size: 0.95rem; }
+    .audio-box {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .audio-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    audio { width: 100%; height: 40px; }
+    .notes-list {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .notes-list li { margin-bottom: 4px; }
+    details {
+      background: rgba(7, 17, 31, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--teal);
+      font-size: 0.92rem;
+    }
+    .segment {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .segment-head {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .segment-cue {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .segment-body {
+      font-size: 0.9rem;
+      color: #dbe7f8;
+      white-space: pre-line;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .controls input, .controls select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+    }
+    .calendar-table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255,255,255,0.03);
+    }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="pill">Google ADK Multi-Agent Swarm • Strictly Synthetic Demo</div>
+    <h1 id="podcast-title">AI Transformation in LATAM</h1>
+    <p class="tagline" id="podcast-tagline">
+      Cargando catálogo de episodios producidos por el enjambre multi-agente en Google ADK...
+    </p>
+    <div class="stats-bar" id="stats-bar"></div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Episodios Publicados (Audio + Guion 15 min + Arte &amp; Descripción Gráfica)</h2>
+      <div class="episodes-grid" id="episodes-grid"></div>
+    </section>
+
+    <section>
+      <h2>Calendario Anual Bisemanal (26 Episodios / 52 Semanas)</h2>
+      <div class="controls">
+        <input id="search-input" type="search" placeholder="Filtrar por tema, país o industria..." />
+        <select id="status-filter">
+          <option value="all">Todos los episodios (26)</option>
+          <option value="published">Solo publicados (2)</option>
+          <option value="scheduled">Programados (24)</option>
+        </select>
+      </div>
+      <div class="calendar-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fecha</th>
+              <th>Episodio &amp; Tema</th>
+              <th>Región LATAM</th>
+              <th>Industria</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="calendar-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Generado por <strong>latam-ai-podcast-adk</strong> (Google ADK: Calendar Planner + Scriptwriter + Cover Art + Self-Eval + Producer/Publisher).
+  </footer>
+
+  <script>
+    let CATALOG = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderEpisodes(episodes) {
+      const grid = document.getElementById("episodes-grid");
+      grid.innerHTML = episodes.map(ep => {
+        const swatches = (ep.cover_art.color_palette || [])
+          .map(c => `<span class="swatch" style="background:${escapeHtml(c)}" title="${escapeHtml(c)}"></span>`)
+          .join("");
+        const notes = (ep.show_notes || []).map(n => `<li>${escapeHtml(n)}</li>`).join("");
+        const segments = (ep.segments || []).map(s => `
+          <div class="segment">
+            <div class="segment-head">
+              <span>[${escapeHtml(s.start_timestamp)} - ${escapeHtml(s.end_timestamp)}] ${escapeHtml(s.segment_name)}</span>
+              <span>${escapeHtml(s.speaker)}</span>
+            </div>
+            ${s.audio_cue ? `<div class="segment-cue">Audio cue: ${escapeHtml(s.audio_cue)}</div>` : ""}
+            <div class="segment-body">${escapeHtml(s.dialogue)}</div>
+          </div>
+        `).join("");
+
+        return `
+          <article class="episode-card">
+            <div class="cover-col">
+              <img src="${escapeHtml(ep.cover_art.image_path)}" alt="Portada Episodio ${ep.episode_number}" />
+              <div class="palette">
+                <span style="font-size:0.76rem;color:var(--muted);margin-right:4px;">Paleta:</span>
+                ${swatches}
+              </div>
+              <div class="graphic-desc">
+                <strong>Descripción Gráfica (Cover Art Agent)</strong>
+                ${escapeHtml(ep.cover_art.graphic_description)}
+              </div>
+            </div>
+            <div class="content-col">
+              <div class="meta-row">
+                <span class="badge amber">Episodio ${String(ep.episode_number).padStart(2, "0")}</span>
+                <span class="badge">${escapeHtml(ep.publish_date)}</span>
+                <span class="badge">${escapeHtml(ep.latam_focus_region)}</span>
+                <span class="badge">${escapeHtml(ep.industry_vertical)}</span>
+                <span class="badge ok">Self-Eval ${ep.editorial_eval.overall_score}/100 ✓</span>
+              </div>
+              <h3 class="ep-title">${escapeHtml(ep.title)}</h3>
+              <p class="ep-sub">${escapeHtml(ep.subtitle)}</p>
+              <p class="ep-summary">${escapeHtml(ep.summary)}</p>
+
+              <div class="audio-box">
+                <label>
+                  <span>Reproductor de Audio (${escapeHtml(ep.audio.synthesis_backend)})</span>
+                  <span>Guion: ${ep.estimated_duration_minutes} min • ${ep.word_count} palabras</span>
+                </label>
+                <audio controls preload="metadata" src="${escapeHtml(ep.audio.audio_path)}">
+                  Tu navegador no soporta audio HTML5.
+                </audio>
+              </div>
+
+              <div>
+                <strong style="font-size:0.84rem;color:#93c5fd;">Show Notes</strong>
+                <ul class="notes-list">${notes}</ul>
+              </div>
+
+              <details>
+                <summary>Ver Guion Completo de 15 Minutos (${ep.segments.length} segmentos)</summary>
+                ${segments}
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCalendar() {
+      if (!CATALOG) return;
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("status-filter").value;
+      const publishedNums = new Set(CATALOG.published_episodes.map(e => e.episode_number));
+
+      const rows = CATALOG.calendar.episodes.filter(ep => {
+        const isPub = publishedNums.has(ep.episode_number);
+        if (statusFilter === "published" && !isPub) return false;
+        if (statusFilter === "scheduled" && isPub) return false;
+        if (!q) return true;
+        const hay = `${ep.title} ${ep.theme} ${ep.latam_focus_region} ${ep.industry_vertical}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById("calendar-tbody").innerHTML = rows.map(ep => {
+        const isPub = publishedNums.has(ep.episode_number);
+        return `
+          <tr>
+            <td><strong>${String(ep.episode_number).padStart(2, "0")}</strong></td>
+            <td style="white-space:nowrap;">${escapeHtml(ep.publish_date)}</td>
+            <td>
+              <strong>${escapeHtml(ep.title)}</strong>
+              <div style="color:var(--muted);font-size:0.82rem;margin-top:2px;">${escapeHtml(ep.theme)}</div>
+            </td>
+            <td>${escapeHtml(ep.latam_focus_region)}</td>
+            <td>${escapeHtml(ep.industry_vertical)}</td>
+            <td>
+              ${isPub
+                ? '<span class="badge ok">Publicado</span>'
+                : '<span class="badge">Programado</span>'}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch("data/episodes.json");
+        CATALOG = await res.json();
+        document.getElementById("podcast-title").textContent = CATALOG.podcast_name;
+        document.getElementById("podcast-tagline").textContent = CATALOG.tagline;
+        document.getElementById("stats-bar").innerHTML = `
+          <div class="stat"><strong>${CATALOG.calendar.episodes.length} Episodios</strong><span>Calendario anual bisemanal (${CATALOG.calendar.year})</span></div>
+          <div class="stat"><strong>${CATALOG.published_episodes.length} Capítulos</strong><span>Con guion 15 min, audio y portada</span></div>
+          <div class="stat"><strong>5 Agentes ADK</strong><span>Sequential + Parallel + HITL</span></div>
+          <div class="stat"><strong>100% Sintético</strong><span>PII Redacted &amp; Public Safe</span></div>
+        `;
+        renderEpisodes(CATALOG.published_episodes);
+        renderCalendar();
+      } catch (err) {
+        document.getElementById("episodes-grid").innerHTML =
+          `<p style="color:#fca5a5;">No se pudo cargar data/episodes.json. Ejecuta <code>podcast-swarm serve</code> para visualizar localmente. (${escapeHtml(err)})</p>`;
+      }
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderCalendar);
+    document.getElementById("status-filter").addEventListener("change", renderCalendar);
+    boot();
+  </script>
+</body>
+</html>

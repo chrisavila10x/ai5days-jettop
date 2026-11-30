@@ -1,0 +1,14 @@
+{
+  "episode_number": 2,
+  "title": "Banca y FinTech en Tiempo Real: Agentes de IA para Crédito Inclusivo y Prevención de Fraude",
+  "image_prompt": "Editorial minimalist podcast cover art representing real-time FinTech and inclusive credit AI in Brazil and Mexico: golden and teal acoustic soundwaves weaving through translucent geometric security shields over deep emerald-navy gradient, modern executive style, no text.",
+  "graphic_description": "Diseño visual inspirado en la velocidad de los pagos en tiempo real y la confianza financiera en Brasil y México. Un fondo degradado verde petróleo y azul profundo sostiene ondas armónicas doradas y cian que simbolizan el equilibrio entre inclusión crediticia ágil, prevención de fraude en milisegundos y supervisión humana.",
+  "color_palette": [
+    "#08262C",
+    "#0F5C6E",
+    "#26C6DA",
+    "#FFB300"
+  ],
+  "image_path": "assets/images/episode_02_cover.png",
+  "generator_backend": "synthetic_pil_png"
+}

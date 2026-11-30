@@ -1,0 +1,8 @@
+{
+  "episode_number": 2,
+  "audio_path": "assets/audio/episode_02.wav",
+  "format": "wav",
+  "duration_seconds": 18.0,
+  "sample_rate_hz": 24000,
+  "synthesis_backend": "synthetic_pcm_wav"
+}

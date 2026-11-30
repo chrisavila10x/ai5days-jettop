@@ -1,0 +1,9 @@
+{
+  "episode_number": 1,
+  "passed": true,
+  "overall_score": 100.0,
+  "duration_fit_ok": true,
+  "latam_relevance_ok": true,
+  "pii_and_confidentiality_ok": true,
+  "findings": []
+}

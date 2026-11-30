@@ -1,0 +1,14 @@
+{
+  "episode_number": 1,
+  "title": "Del Piloto a Producción: Por Qué el 70% de los Proyectos de IA en LATAM se Estancan",
+  "image_prompt": "Editorial minimalist podcast cover art representing AI transformation across Latin America: luminous geometric neural bridge connecting abstract skylines of Mexico City, Sao Paulo, and Bogota against a deep midnight indigo sky, electric cobalt and emerald accents, crisp vector aesthetics, no text.",
+  "graphic_description": "Composición editorial moderna sobre un degradado azul medianoche e índigo que simboliza la transición tecnológica de América Latina. Dos órbitas geométricas en turquesa y ámbar enmarcan un ecualizador de 36 barras sonoras que representa las voces ejecutivas de la región conectando pilotos aislados con sistemas agénticos en producción.",
+  "color_palette": [
+    "#0B1F3A",
+    "#1A73E8",
+    "#00BFA5",
+    "#F9AB00"
+  ],
+  "image_path": "assets/images/episode_01_cover.png",
+  "generator_backend": "synthetic_pil_png"
+}
